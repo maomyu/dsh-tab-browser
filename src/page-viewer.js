@@ -1,6 +1,6 @@
 const frame = document.querySelector('#frame')
 const keyboard = document.querySelector('#keyboard')
-const status = document.querySelector('#status')
+const statusLabel = document.querySelector('#status')
 const endpoint = new URL('input', location.href)
 endpoint.protocol = 'ws:'
 const socket = new WebSocket(endpoint.href)
@@ -16,8 +16,8 @@ function report(message) {
 function placeholder(text) {
   frame.hidden = true
   frame.removeAttribute('src')
-  status.hidden = false
-  status.textContent = text
+  statusLabel.hidden = false
+  statusLabel.textContent = text
 }
 
 function disconnected() {
@@ -51,7 +51,7 @@ socket.addEventListener('message', event => {
     if (frame.hidden) report({type: 'ready'})
     frame.src = `data:image/jpeg;base64,${message.data}`
     frame.hidden = false
-    status.hidden = true
+    statusLabel.hidden = true
   } else if (message.type === 'offline') disconnected()
 })
 socket.addEventListener('close', disconnected)

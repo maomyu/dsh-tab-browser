@@ -1,7 +1,7 @@
 // src/page-viewer.js
 var frame = document.querySelector("#frame");
 var keyboard = document.querySelector("#keyboard");
-var status = document.querySelector("#status");
+var statusLabel = document.querySelector("#status");
 var endpoint = new URL("input", location.href);
 endpoint.protocol = "ws:";
 var socket = new WebSocket(endpoint.href);
@@ -14,8 +14,8 @@ function report(message) {
 function placeholder(text) {
   frame.hidden = true;
   frame.removeAttribute("src");
-  status.hidden = false;
-  status.textContent = text;
+  statusLabel.hidden = false;
+  statusLabel.textContent = text;
 }
 function disconnected() {
   placeholder("\u7F51\u9875\u8FDE\u63A5\u5DF2\u7ED3\u675F\uFF0C\u53EF\u4ECE\u5730\u5740\u680F\u91CD\u8FDE\u3002");
@@ -50,7 +50,7 @@ socket.addEventListener("message", (event) => {
     if (frame.hidden) report({ type: "ready" });
     frame.src = `data:image/jpeg;base64,${message.data}`;
     frame.hidden = false;
-    status.hidden = true;
+    statusLabel.hidden = true;
   } else if (message.type === "offline") disconnected();
 });
 socket.addEventListener("close", disconnected);

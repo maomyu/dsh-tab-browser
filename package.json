@@ -1,6 +1,6 @@
 {
   "name": "dsh-tab-browser",
-  "version": "0.5.1",
+  "version": "0.5.3",
   "description": "浏览器增强 · 在 DSH 原来的浏览器 Tab 打开本机独立 Chrome 网页，支持扩展与单站点 Cookie 导入",
   "type": "module",
   "main": "./dist/host.js",
@@ -9,10 +9,24 @@
     "./client": "./dist/client.js",
     "./package.json": "./package.json"
   },
-  "files": ["src", "dist", "runtime", "chrome-extension", "cordis.patch.yml", "LICENSE", "NOTICE", "README.md"],
-  "engines": { "dsh": "0.2.2-rc.3", "node": ">=22.15.0" },
+  "files": [
+    "src",
+    "dist",
+    "runtime",
+    "chrome-extension",
+    "cordis.patch.yml",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.3 <0.3.0",
+    "node": ">=22.15.0"
+  },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "inject": [
